@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Uterou | YouTellUs </title>
+   
+    <meta name="description" content="Platform pelayanan konseling dan edukasi sebaya PIK-R NEXUS MAN 1 Gresik. Ruang aman, nyaman, dan rahasia untuk tumbuh bersama.">
+    <meta name="keywords" content="PIK-R, NEXUS, MAN 1 Gresik, Konseling Remaja, Kesehatan Mental Siswa, Curhat Sekolah">
+    <meta name="author" content="Uterou">
+ 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+ 
+    <script src="https://cdn.tailwindcss.com"></script>
+ 
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        cheerful: {
+                            white: '#FFFFFF',
+                            bgLight: '#F0F4F9', 
+                            blue: {
+                                50: '#EFF6FF',
+                                100: '#DBEAFE',
+                                500: '#3B82F6',
+                                600: '#2563EB',
+                                800: '#1E40AF',
+                                900: '#1E3A8A'
+                            },
+                            yellow: {
+                                100: '#FEF3C7',
+                                400: '#FBBF24',
+                                500: '#F59E0B'
+                            },
+                            green: {
+                                100: '#D1FAE5',
+                                500: '#10B981',
+                                600: '#059669'
+                            },
+                            red: {
+                                100: '#FCE7F3',
+                                500: '#EF4444'
+                            }
+                        },
+                        darkBg: '#0F172A',  
+                        darkCard: '#1E293B'  
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+ 
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #EFF6FF; }
+        .dark ::-webkit-scrollbar-track { background: #0F172A; }
+        ::-webkit-scrollbar-thumb { background: #3B82F6; border-radius: 4px; }
+       
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .dark .glass-nav {
+            background: rgba(30, 41, 59, 0.85);
+        }
+ 
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- ANIMASI BACKGROUND GELEMBUNG (BUBBLES) --- */
+        .bubble-wrapper {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -150px;
+            background: radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.12), rgba(16, 185, 129, 0.05));
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            backdrop-filter: blur(1px);
+            animation: floatUp 12s infinite linear;
+        }
+
+        .dark .bubble {
+            background: radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.08), rgba(251, 191, 36, 0.03));
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .bubble:nth-child(2n) {
+            background: radial-gradient(circle at 30% 30%, rgba(251, 191, 36, 0.1), rgba(239, 68, 68, 0.04));
+        }
+        .bubble:nth-child(3n) {
+            background: radial-gradient(circle at 30% 30%, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.04));
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-cheerful-bgLight text-cheerful-blue-900 font-sans transition-colors duration-300 antialiased dark:bg-darkBg dark:text-slate-100 relative">
+ 
+    <!-- Efek Latar Belakang Gelembung -->
+    <div class="bubble-wrapper">
+        <div class="bubble" style="left: 10%; width: 80px; height: 80px; animation-delay: 0s; animation-duration: 15s;"></div>
+        <div class="bubble" style="left: 25%; width: 120px; height: 120px; animation-delay: 2s; animation-duration: 18s;"></div>
+        <div class="bubble" style="left: 40%; width: 60px; height: 60px; animation-delay: 4s; animation-duration: 12s;"></div>
+        <div class="bubble" style="left: 55%; width: 150px; height: 150px; animation-delay: 1s; animation-duration: 22s;"></div>
+        <div class="bubble" style="left: 70%; width: 90px; height: 90px; animation-delay: 6s; animation-duration: 14s;"></div>
+        <div class="bubble" style="left: 85%; width: 110px; height: 110px; animation-delay: 3s; animation-duration: 16s;"></div>
+        <div class="bubble" style="left: 95%; width: 70px; height: 70px; animation-delay: 7s; animation-duration: 13s;"></div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-cheerful-bgLight dark:bg-darkBg transition-opacity duration-500">
+        <div class="relative w-24 h-24 mb-4">
+            <div class="absolute inset-0 rounded-full border-4 border-cheerful-blue-100 dark:border-slate-800 animate-pulse"></div>
+            <div class="absolute inset-0 rounded-full border-4 border-t-cheerful-blue-500 animate-spin"></div>
+        </div>
+        <h2 class="font-serif italic text-2xl text-cheerful-blue-800 dark:text-cheerful-blue-100 animate-bounce">NEXUS...</h2>
+        <p class="text-sm tracking-widest text-cheerful-blue-500 uppercase">Ruang Aman Menanti</p>
+    </div>
+ 
+    <!-- Scroll Progress Bar -->
+    <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-cheerful-blue-500 z-[60] transition-all duration-100" style="width: 0%;"></div>
+ 
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 z-50 p-4 rounded-full bg-cheerful-blue-500 text-white shadow-xl opacity-0 transform translate-y-10 transition-all duration-300 hover:bg-cheerful-blue-600 focus:outline-none" aria-label="Kembali ke atas">
+        <i class="fas fa-arrow-up text-lg"></i>
+    </button>
+ 
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed top-24 right-6 z-50 transform translate-x-80 opacity-0 transition-all duration-500 bg-cheerful-green-600 text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3">
+        <i class="fas fa-check-circle text-xl"></i>
+        <div>
+            <p class="font-bold">Berhasil Terkirim!</p>
+            <p class="text-xs opacity-90">Jadwal konseling kamu sedang diproses tim PIK-R.</p>
+        </div>
+    </div>
+ 
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 glass-nav border-b border-cheerful-blue-100/50 dark:border-slate-800/50 transition-all duration-300 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <img src="logo-nexus.png" alt="Logo PIK-R NEXUS" onerror="this.src='https://images.unsplash.com/photo-1579202673506-ca3ce28943ef?q=80&w=100&auto=format&fit=crop'" class="w-10 h-10 object-cover rounded-xl shadow-md group-hover:scale-105 transition-transform bg-cheerful-blue-100">
+                <div>
+                    <span class="font-bold tracking-wider text-xl block leading-none text-cheerful-blue-900 dark:text-white">PIK-R NEXUS</span>
+                    <span class="text-xs text-cheerful-blue-500 font-semibold">MAN 1 GRESIK</span>
+                </div>
+            </a>
+ 
+            <div class="hidden md:flex items-center gap-8 font-medium text-sm">
+                <a href="#" class="hover:text-cheerful-blue-500 transition-colors">Beranda</a>
+                <a href="#edukasi" class="hover:text-cheerful-blue-500 transition-colors">Edukasi</a>
+                <a href="#alur" class="hover:text-cheerful-blue-500 transition-colors">Alur</a>
+                <a href="#faq" class="hover:text-cheerful-blue-500 transition-colors">FAQ</a>
+                <button onclick="scrollToForm()" class="px-5 py-2.5 bg-cheerful-blue-600 text-white dark:bg-cheerful-blue-500 rounded-full hover:bg-cheerful-blue-700 hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                    Konsultasi <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                </button>
+               
+                <button id="dark-toggle-desktop" class="text-lg text-cheerful-blue-500 hover:text-cheerful-blue-800 dark:hover:text-white focus:outline-none" aria-label="Toggle Tema">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:block"></i>
+                </button>
+            </div>
+ 
+            <div class="flex items-center gap-4 md:hidden">
+                <button id="dark-toggle-mobile" class="text-lg text-cheerful-blue-500 focus:outline-none" aria-label="Toggle Tema">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:block"></i>
+                </button>
+                <button id="menu-btn" class="text-2xl text-cheerful-blue-900 dark:text-white focus:outline-none" aria-label="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+ 
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-cheerful-white dark:bg-darkBg border-b border-cheerful-blue-100 dark:border-slate-800 px-6 py-6 space-y-4 shadow-xl">
+            <a href="#" class="block font-semibold py-2 border-b border-slate-100 dark:border-slate-800">Beranda</a>
+            <a href="#edukasi" class="block font-semibold py-2 border-b border-slate-100 dark:border-slate-800">Edukasi</a>
+            <a href="#alur" class="block font-semibold py-2 border-b border-slate-100 dark:border-slate-800">Alur Konsultasi</a>
+            <a href="#faq" class="block font-semibold py-2 border-b border-slate-100 dark:border-slate-800">FAQ</a>
+            <button onclick="scrollToForm()" class="w-full text-center px-5 py-3 bg-cheerful-blue-600 text-white dark:bg-cheerful-blue-500 rounded-2xl block shadow-md">
+                Konsultasi Sekarang
+            </button>
+        </div>
+    </nav>
+ 
+    <!-- Hero Section -->
+    <header class="relative min-h-screen pt-24 flex items-center overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-cheerful-blue-100/60 dark:bg-cheerful-blue-900/20 blur-3xl -z-10"></div>
+        <div class="absolute bottom-10 -left-20 w-80 h-80 rounded-full bg-cheerful-yellow-100/50 dark:bg-cheerful-yellow-500/10 blur-3xl -z-10"></div>
+ 
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center w-full py-12">
+            <div class="space-y-6 md:text-left text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cheerful-blue-50 dark:bg-darkCard text-cheerful-blue-600 dark:text-cheerful-blue-100 text-xs font-bold tracking-wider uppercase shadow-sm border border-cheerful-blue-100 dark:border-slate-800">
+                    <span class="w-2 h-2 rounded-full bg-cheerful-green-500 animate-ping"></span> 100% Peer-Counseling Rahasia
+                </div>
+                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl text-cheerful-blue-900 dark:text-white leading-tight font-bold">
+                    PIK-R NEXUS <br><span class="italic font-normal text-cheerful-blue-500">MAN 1 GRESIK</span>
+                </h1>
+                <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl md:mx-0 mx-auto leading-relaxed">
+                    Ruang aman untuk berbagi, bertumbuh, dan menemukan solusi bersama. Validasi perasaanmu, tata masa depanmu tanpa takut dihakimi.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start pt-4">
+                    <button onclick="scrollToForm()" class="w-full sm:w-auto px-8 py-4 rounded-full bg-cheerful-blue-600 text-white dark:bg-cheerful-blue-500 hover:bg-cheerful-blue-700 hover:shadow-2xl hover:scale-105 transition-all text-base font-semibold tracking-wide">
+                        Mulai Konsultasi <i class="fas fa-paper-plane ml-2"></i>
+                    </button>
+                    <a href="#edukasi" class="w-full sm:w-auto text-center px-8 py-4 rounded-full border border-cheerful-blue-500/30 text-cheerful-blue-600 dark:text-cheerful-blue-400 hover:bg-cheerful-blue-50 dark:hover:bg-darkCard transition-all text-base font-semibold">
+                        Pelajari Lebih Lanjut
+                    </a>
+                </div>
+            </div>
+           
+            <!-- Transparent Circle Box with Cat Background -->
+            <div class="relative flex justify-center items-center h-full">
+                <div class="relative w-full max-w-[400px] aspect-square rounded-full border border-cheerful-blue-200 dark:border-slate-800 p-8 flex items-center justify-center shadow-sm">
+                    
+                    <!-- FOTO KUCING SEBAGAI BACKGROUND LINGKARAN -->
+                    <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=600&auto=format&fit=crop" alt="Foto Kucing" class="absolute inset-0 w-full h-full object-cover rounded-full z-0 opacity-80 dark:opacity-70">
+                    <div class="absolute inset-0 w-full h-full bg-cheerful-blue-900/10 dark:bg-darkBg/30 rounded-full z-0 pointer-events-none"></div>
+
+                    <!-- TEKS & HATI DI TENGAH (TIDAK DIHILANGKAN) -->
+                    <div class="text-center space-y-4 relative z-10">
+                        <div class="text-6xl text-cheerful-red-500 animate-bounce duration-[3000ms] drop-shadow-md"><i class="fas fa-heartbeat"></i></div>
+                        <div class="bg-cheerful-white/95 dark:bg-darkBg/95 backdrop-blur-sm px-6 py-4 rounded-2xl shadow-xl border border-cheerful-blue-100 dark:border-slate-800 max-w-[260px] mx-auto">
+                            <p class="text-xs font-bold uppercase text-cheerful-green-600 tracking-wider">Self Care First</p>
+                            <p class="text-sm font-medium italic mt-1 text-cheerful-blue-900 dark:text-white">"It's okay not to be okay."</p>
+                        </div>
+                    </div>
+
+                    <!-- POP UP HATI DLL DI SEKELILING (TIDAK DIHILANGKAN) -->
+                    <div class="absolute top-8 left-0 p-3 bg-cheerful-white dark:bg-darkCard rounded-xl shadow-lg flex items-center gap-2 text-xs font-bold border border-cheerful-blue-50 z-10"><i class="fas fa-user-shield text-cheerful-red-500"></i> Protect</div>
+                    <div class="absolute bottom-12 right-0 p-3 bg-cheerful-white dark:bg-darkCard rounded-xl shadow-lg flex items-center gap-2 text-xs font-bold border border-cheerful-blue-50 z-10"><i class="fas fa-smile text-cheerful-blue-500"></i> Understand</div>
+                    <div class="absolute top-8 right-0 p-3 bg-cheerful-white dark:bg-darkCard rounded-xl shadow-lg flex items-center gap-2 text-xs font-bold border border-cheerful-blue-50 z-10"><i class="fas fa-heart text-cheerful-green-500"></i> Embrace</div>
+                    <div class="absolute bottom-12 left-0 p-3 bg-cheerful-white dark:bg-darkCard rounded-xl shadow-lg flex items-center gap-2 text-xs font-bold border border-cheerful-blue-50 z-10"><i class="fas fa-ear-listen text-cheerful-yellow-500"></i> Listen</div>
+
+                </div>
+                </div>
+            </div>
+        </div>
+    </header>
+ 
+    <!-- Edukasi Section -->
+    <section id="edukasi" class="py-24 bg-cheerful-white/60 dark:bg-darkCard/60 backdrop-blur-sm transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <h2 class="font-serif text-3xl sm:text-4xl text-cheerful-blue-900 dark:text-white font-bold">Mengapa Harus Bercerita?</h2>
+                <div class="w-16 h-1 bg-cheerful-blue-500 mx-auto my-4 rounded-full"></div>
+                <p class="text-cheerful-blue-500 text-sm font-semibold">Langkah awal mencintai dirimu sendiri dimulai dari keterbukaan.</p>
+            </div>
+ 
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-cheerful-bgLight/80 dark:bg-darkBg p-8 rounded-3xl shadow-sm border border-cheerful-blue-100/50 dark:border-slate-800 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 reveal">
+                    <div class="w-12 h-12 rounded-2xl bg-cheerful-blue-100 dark:bg-darkCard text-cheerful-blue-600 flex items-center justify-center text-xl mb-6 shadow-sm">
+                        <i class="fas fa-hands-holding-child"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-3 text-cheerful-blue-900 dark:text-white">Kamu Tidak Sendirian</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Setiap dari kita pasti melewati badai emosi atau kerumitan hidup. Menghadapi masalah bukanlah tanda kelemahan.
+                    </p>
+                </div>
+ 
+                <div class="bg-cheerful-bgLight/80 dark:bg-darkBg p-8 rounded-3xl shadow-sm border border-cheerful-blue-100/50 dark:border-slate-800 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 reveal">
+                    <div class="w-12 h-12 rounded-2xl bg-cheerful-yellow-100 dark:bg-darkCard text-cheerful-yellow-500 flex items-center justify-center text-xl mb-6 shadow-sm">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-3 text-cheerful-blue-900 dark:text-white">Pentingnya Konsultasi</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Mengurai benang kusut pemikiran bersama konselor sebaya dapat meredakan kecemasan dan memberikan perspektif baru yang sehat.
+                    </p>
+                </div>
+ 
+                <div class="bg-cheerful-bgLight/80 dark:bg-darkBg p-8 rounded-3xl shadow-sm border border-cheerful-blue-100/50 dark:border-slate-800 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 reveal">
+                    <div class="w-12 h-12 rounded-2xl bg-cheerful-green-100 dark:bg-darkCard text-cheerful-green-500 flex items-center justify-center text-xl mb-6 shadow-sm">
+                        <i class="fas fa-shield-heart"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-3 text-cheerful-blue-900 dark:text-white">Privasi Terjamin</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Identitas, isi obrolan, dan keluhanmu dijaga dengan asas kerahasiaan tertinggi. Hanya kamu dan konselor yang tahu.
+                    </p>
+                </div>
+ 
+                <div class="bg-cheerful-blue-600 text-white dark:bg-cheerful-blue-500 p-8 rounded-3xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 reveal flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-xl mb-4 font-serif">Hal yang Bisa Dikonsultasikan</h3>
+                        <ul class="text-xs space-y-2.5 opacity-95">
+                            <li><i class="fas fa-check-circle mr-2 text-cheerful-yellow-400"></i> Akademik & Belajar</li>
+                            <li><i class="fas fa-check-circle mr-2 text-cheerful-yellow-400"></i> Hubungan Pertemanan</li>
+                            <li><i class="fas fa-check-circle mr-2 text-cheerful-yellow-400"></i> Problem Keluarga / Orang Tua</li>
+                            <li><i class="fas fa-check-circle mr-2 text-cheerful-yellow-400"></i> Krisis Kepercayaan Diri</li>
+                            <li><i class="fas fa-check-circle mr-2 text-cheerful-yellow-400"></i> Kecemasan Masa Depan & Karir</li>
+                        </ul>
+                    </div>
+                    <span class="text-xs italic opacity-85 mt-4 block">*Apapun ceritamu, kami siap mendengar.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- Quote Banner -->
+    <section class="py-20 bg-cheerful-blue-50/40 dark:bg-darkBg/30 backdrop-blur-sm relative overflow-hidden border-y border-cheerful-blue-100 dark:border-slate-800">
+        <div class="max-w-5xl mx-auto px-6 relative z-10 text-center">
+            <div class="reveal max-w-3xl mx-auto space-y-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-cheerful-blue-500">Misi Dasar Kami</span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-cheerful-blue-900 dark:text-slate-100 italic">
+                    "Membangun generasi remaja MAN 1 Gresik yang sehat mental, berkarakter positif, serta saling merangkul tanpa stigma."
+                </h3>
+                <div class="pt-4 flex justify-center gap-6 text-xs font-bold">
+                    <div class="text-cheerful-red-500"><i class="fas fa-heart mr-1"></i> Empati Total</div>
+                    <div class="text-cheerful-blue-600 dark:text-cheerful-blue-400"><i class="fas fa-user-friends mr-1"></i> Konselor Sebaya</div>
+                    <div class="text-cheerful-green-600"><i class="fas fa-lock mr-1"></i> Rahasia Terjaga</div>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- Alur Section -->
+    <section id="alur" class="py-24 bg-cheerful-white/60 dark:bg-darkCard/60 backdrop-blur-sm transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <h2 class="font-serif text-3xl sm:text-4xl text-cheerful-blue-900 dark:text-white font-bold">Bagaimana Caranya?</h2>
+                <div class="w-16 h-1 bg-cheerful-blue-500 mx-auto my-4 rounded-full"></div>
+                <p class="text-cheerful-blue-500 text-sm font-semibold">Prosedur sederhana, ringkas, dan aman tanpa birokrasi rumit.</p>
+            </div>
+ 
+            <div class="relative border-l-2 border-cheerful-blue-100 dark:border-slate-800 max-w-3xl mx-auto pl-6 sm:pl-10 space-y-12">
+                <div class="relative reveal group">
+                    <div class="absolute -left-[35px] sm:-left-[51px] top-0 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-cheerful-blue-500 border-4 border-cheerful-white dark:border-darkCard flex items-center justify-center text-white text-xs font-bold group-hover:scale-110 transition-transform">1</div>
+                    <div class="bg-cheerful-bgLight/90 dark:bg-darkBg p-6 rounded-2xl shadow-sm border border-cheerful-blue-50 dark:border-transparent transition-all hover:shadow-md">
+                        <h4 class="font-bold text-base sm:text-lg text-cheerful-blue-900 dark:text-white mb-2">Isi Formulir Digital</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-300">Scroll ke halaman bawah, isi data diri dasar, serta tentukan tingkat urgensi masalah curhatanmu.</p>
+                    </div>
+                </div>
+ 
+                <div class="relative reveal group">
+                    <div class="absolute -left-[35px] sm:-left-[51px] top-0 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-cheerful-yellow-500 border-4 border-cheerful-white dark:border-darkCard flex items-center justify-center text-white text-xs font-bold group-hover:scale-110 transition-transform">2</div>
+                    <div class="bg-cheerful-bgLight/90 dark:bg-darkBg p-6 rounded-2xl shadow-sm border border-cheerful-blue-50 dark:border-transparent transition-all hover:shadow-md">
+                        <h4 class="font-bold text-base sm:text-lg text-cheerful-blue-900 dark:text-white mb-2">Data Diterima Tim PIK-R</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-300">Formulir enkripsi masuk ke email admin internal kami. Kami membaca ringkasan ceritamu dengan penuh rasa hormat.</p>
+                    </div>
+                </div>
+ 
+                <div class="relative reveal group">
+                    <div class="absolute -left-[35px] sm:-left-[51px] top-0 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-cheerful-green-500 border-4 border-cheerful-white dark:border-darkCard flex items-center justify-center text-white text-xs font-bold group-hover:scale-110 transition-transform">3</div>
+                    <div class="bg-cheerful-bgLight/90 dark:bg-darkBg p-6 rounded-2xl shadow-sm border border-cheerful-blue-50 dark:border-transparent transition-all hover:shadow-md">
+                        <h4 class="font-bold text-base sm:text-lg text-cheerful-blue-900 dark:text-white mb-2">Konfirmasi Penjadwalan</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-300">Tim kami akan menghubungimu via WhatsApp atau Email resmi untuk menentukan waktu luang pertemuan fisik yang cocok.</p>
+                    </div>
+                </div>
+ 
+                <div class="relative reveal group">
+                    <div class="absolute -left-[35px] sm:-left-[51px] top-0 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-cheerful-blue-600 border-4 border-cheerful-white dark:border-darkCard flex items-center justify-center text-white text-xs font-bold group-hover:scale-110 transition-transform">4</div>
+                    <div class="bg-cheerful-bgLight/90 dark:bg-darkBg p-6 rounded-2xl shadow-sm border border-cheerful-blue-50 dark:border-transparent transition-all hover:shadow-md">
+                        <h4 class="font-bold text-base sm:text-lg text-cheerful-blue-900 dark:text-white mb-2">Pelaksanaan Konsultasi</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-300">Bertemu di ruang konseling khusus PIK-R NEXUS yang nyaman, bernuansa hangat, tenang, dan tertutup rahasia.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- Form Konsultasi Section -->
+    <section id="konsultasi" class="py-24 bg-cheerful-bgLight/40 dark:bg-darkBg/40 backdrop-blur-sm relative transition-colors duration-300">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="bg-cheerful-white dark:bg-darkCard rounded-[2rem] shadow-2xl p-8 sm:p-12 relative border border-cheerful-blue-100 dark:border-slate-800 reveal">
+                <div class="text-center max-w-xl mx-auto mb-10">
+                    <span class="text-xs uppercase tracking-widest font-bold text-cheerful-blue-600 bg-cheerful-blue-50 dark:bg-darkBg px-4 py-1.5 rounded-full shadow-sm">Formulir Aplikasi</span>
+                    <h2 class="font-serif text-3xl font-bold mt-4 text-cheerful-blue-900 dark:text-white">Ajukan Sesi Curhatmu</h2>
+                    <p class="text-sm text-slate-500 mt-2">Isi formulir berikut dengan sejujurnya. Hanya admin PIK-R yang berhak membaca berkas ini.</p>
+                </div>
+ 
+                <form id="consultationForm" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="nama" class="block text-xs font-bold uppercase tracking-wider mb-2 text-slate-700 dark:text-slate-300">Nama Lengkap *</label>
+                            <input type="text" id="nama" required class="w-full px-4 py-3.5 rounded-xl bg-cheerful-bgLight dark:bg-darkBg border border-cheerful-blue-100 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-cheerful-blue-500 transition-all dark:text-white" placeholder="cth. Ahmad Rifqi">
+                        </div>
+                        <div>
+                            <label for="kelas" class="block text-xs font-bold uppercase tracking-wider mb-2 text-slate-700 dark:text-slate-300">Kelas *</label>
+                            <select id="kelas" required class="w-full px-4 py-3.5 rounded-xl bg-cheerful-bgLight dark:bg-darkBg border border-cheerful-blue-100 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-cheerful-blue-500 transition-all dark:text-white">
+                                <option value="">Pilih Kelas</option>
+                            </select>
+                        </div>
+                    </div>
+ 
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="email" class="block text-xs font-bold uppercase tracking-wider mb-2 text-slate-700 dark:text-slate-300">Email Aktif *</label>
+                            <input type="email" id="email" required class="w-full px-4 py-3.5 rounded-xl bg-cheerful-bgLight dark:bg-darkBg border border-cheerful-blue-100 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-cheerful-blue-500 transition-all dark:text-white" placeholder="nama@gmail.com">
+                        </div>
+                        <div>
+                            <label for="whatsapp" class="block text-xs font-bold uppercase tracking-wider mb-2 text-slate-700 dark:text-slate-300">No. WhatsApp/HP *</label>
+                            <input type="tel" id="whatsapp" required class="w-full px-4 py-3.5 rounded-xl bg-cheerful-bgLight dark:bg-darkBg border border-cheerful-blue-100 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-cheerful-blue-500 transition-all dark:text-white" placeholder="08xxxxxxxxxx">
+                        </div>
+                    </div>
+ 
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="jenis" class="block text-xs font-bold uppercase tracking-wider mb-2 text-slate-700 dark:text-slate-300">Jenis Masalah *</label>
+                            <select id="jenis" required class="w-full px-4 py-3.5 rounded-xl bg-cheerful-bgLight dark:bg-darkBg border border-cheerful-blue-100 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-cheerful-blue-500 transition-all dark:text-white">
+                                <option value="">Pilih Kategori</option>
+                                <option value="Akademik">Akademik / Prestasi</option>
+                                <option value="Pertemanan">Sosial / Pertemanan</option>
+                                <option value="Keluarga">Lingkungan Keluarga</option>
+                                <option value="Percintaan">Percintaan / Asmara</option>
+                                <option value="Kepercayaan Diri">Krisis Kepercayaan Diri</option>
+                                <option value="Kecemasan">Kecemasan / Stress</option>
+                                <option value="Karir">Karir & Masa Depan</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-slate-700 dark:text-slate-300">Tingkat Urgensi *</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <label class="border border-cheerful-blue-100 dark:border-slate-800 rounded-xl py-3 text-center cursor-pointer flex flex-col items-center bg-cheerful-bgLight dark:bg-darkBg has-[:checked]:ring-2 has-[:checked]:ring-cheerful-green-500 has-[:checked]:bg-cheerful-green-100/30">
+                                    <input type="radio" name="urgensi" value="Rendah" required class="sr-only">
+                                    <span class="text-xs font-bold text-cheerful-green-600">Santai</span>
+                                </label>
+                                <label class="border border-cheerful-blue-100 dark:border-slate-800 rounded-xl py-3 text-center cursor-pointer flex flex-col items-center bg-cheerful-bgLight dark:bg-darkBg has-[:checked]:ring-2 has-[:checked]:ring-cheerful-yellow-500 has-[:checked]:bg-cheerful-yellow-100/30">
+                                    <input type="radio" name="urgensi" value="Sedang" class="sr-only">
+                                    <span class="text-xs font-bold text-cheerful-yellow-500">Butuh Saran</span>
+                                </label>
+                                <label class="border border-cheerful-blue-100 dark:border-slate-800 rounded-xl py-3 text-center cursor-pointer flex flex-col items-center bg-cheerful-bgLight dark:bg-darkBg has-[:checked]:ring-2 has-[:checked]:ring-cheerful-red-500 has-[:checked]:bg-cheerful-red-100/30">
+                                    <input type="radio" name="urgensi" value="Tinggi" class="sr-only">
+                                    <span class="text-xs font-bold text-cheerful-red-500">Darurat</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <div>
+                        <label for="masalah" class="block text-xs font-bold uppercase tracking-wider mb-2 text-slate-700 dark:text-slate-300">Garis Besar Masalah / Curhatan Singkat *</label>
+                        <textarea id="masalah" rows="4" required class="w-full px-4 py-3.5 rounded-xl bg-cheerful-bgLight dark:bg-darkBg border border-cheerful-blue-100 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-cheerful-blue-500 transition-all dark:text-white resize-none" placeholder="Tulis sedikit gambaran masalahmu agar kami bisa menyiapkan konselor terbaik..."></textarea>
+                    </div>
+ 
+                    <div class="flex items-start gap-3 pt-2">
+                        <input type="checkbox" id="persetujuan" required class="mt-1 w-4 h-4 rounded text-cheerful-blue-500 focus:ring-cheerful-blue-500 border-cheerful-blue-200">
+                        <label for="persetujuan" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed cursor-pointer select-none">
+                            Saya menyetujui data di atas disimpan secara digital oleh pihak internal PIK-R NEXUS MAN 1 Gresik untuk kepentingan pendampingan konseling.
+                        </label>
+                    </div>
+ 
+                    <button type="submit" id="submitBtn" class="w-full bg-cheerful-blue-600 text-white dark:bg-cheerful-blue-500 py-4 rounded-xl font-bold tracking-wider hover:bg-cheerful-blue-700 shadow-lg flex items-center justify-center gap-2 transition-all">
+                        <span id="btnText">Kirim Formulir Sekarang</span>
+                        <span id="btnLoader" class="hidden w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 bg-cheerful-white dark:bg-darkCard transition-colors duration-300">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <h2 class="font-serif text-3xl font-bold text-cheerful-blue-900 dark:text-white">Sering Ditanyakan (FAQ)</h2>
+                <div class="w-16 h-1 bg-cheerful-blue-500 mx-auto my-4 rounded-full"></div>
+            </div>
+ 
+            <div class="space-y-4">
+                <div class="border border-cheerful-blue-100 dark:border-slate-800 rounded-2xl bg-cheerful-bgLight dark:bg-darkBg overflow-hidden transition-all reveal">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left font-bold text-sm sm:text-base flex justify-between items-center text-cheerful-blue-900 dark:text-white focus:outline-none">
+                        <span>Apakah layanan konsultasi di PIK-R NEXUS dipungut biaya?</span>
+                        <i class="fas fa-chevron-down text-xs text-cheerful-blue-500 transition-transform duration-300"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-6">
+                        <p class="pb-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Sama sekali tidak. Layanan ini 100% gratis untuk seluruh siswa/siswi MAN 1 Gresik aktif tanpa dipungut biaya sepeser pun.
+                        </p>
+                    </div>
+                </div>
+ 
+                <div class="border border-cheerful-blue-100 dark:border-slate-800 rounded-2xl bg-cheerful-bgLight dark:bg-darkBg overflow-hidden transition-all reveal">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left font-bold text-sm sm:text-base flex justify-between items-center text-cheerful-blue-900 dark:text-white focus:outline-none">
+                        <span>Apakah data dan privasi saya aman?</span>
+                        <i class="fas fa-chevron-down text-xs text-cheerful-blue-500 transition-transform duration-300"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-6">
+                        <p class="pb-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Kami memegang teguh asas kode etik konseling. Segala jenis tulisan, identitas diri, dan percakapan tatap muka tidak akan disebarluaskan ke pihak luar atau siswa lain.
+                        </p>
+                    </div>
+                </div>
+ 
+                <div class="border border-cheerful-blue-100 dark:border-slate-800 rounded-2xl bg-cheerful-bgLight dark:bg-darkBg overflow-hidden transition-all reveal">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left font-bold text-sm sm:text-base flex justify-between items-center text-cheerful-blue-900 dark:text-white focus:outline-none">
+                        <span>Berapa lama saya akan dihubungi setelah mengirim form?</span>
+                        <i class="fas fa-chevron-down text-xs text-cheerful-blue-500 transition-transform duration-300"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-6">
+                        <p class="pb-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Tim penilai kami aktif setiap hari kerja sekolah. Umumnya kamu akan dihubungi kembali dalam rentang waktu 2-12 jam via WhatsApp untuk finalisasi jadwal.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- Footer -->
+    <footer class="bg-cheerful-blue-900 text-slate-100 dark:bg-[#0B0F19] border-t border-cheerful-blue-950 transition-colors duration-300 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-2 gap-8 items-center">
+            <div class="space-y-3 md:text-left text-center">
+                <span class="font-bold tracking-widest text-lg block font-serif">PIK-R NEXUS MAN 1 GRESIK</span>
+                <p class="text-xs opacity-70 max-w-sm md:mx-0 mx-auto">
+                    Wadah Remaja Sehat, Hebat, dan Berkarakter. Mengabdi untuk kesehatan mental siswa MAN 1 Gresik yang lebih cerah.
+                </p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center justify-center md:justify-end gap-6 text-sm">
+                <a href="#" class="flex items-center gap-2 hover:text-cheerful-yellow-400 transition-colors">
+                    <i class="fab fa-instagram text-lg"></i> @pikrnexus_mansagres
+                </a>
+                <a href="#" class="flex items-center gap-2 hover:text-cheerful-yellow-400 transition-colors">
+                    <i class="fas fa-envelope text-lg"></i> pikrnexusmansagres@gmail.com
+                </a>
+            </div>
+        </div>
+        <div class="border-t border-cheerful-blue-950/50 py-6 text-center text-[11px] opacity-50 tracking-wider">
+            &copy; 2026 PIK-R NEXUS MAN 1 GRESIK. All Rights Reserved.
+        </div>
+    </footer>
+ 
+    <!-- LOGIKA INTERAKSI JAVASCRIPT JADI SATU DI SINI -->
+    <script>
+        // 1. Inisialisasi Opsi Pilihan Kelas otomatis
+        document.addEventListener("DOMContentLoaded", () => {
+            const kelasSelect = document.getElementById('kelas');
+            const tingkat = ['X', 'XI', 'XII'];
+            const jurusan = ['MIPA', 'IPS', 'Keagamaan', 'Bahasa'];
+            
+            tingkat.forEach(t => {
+                jurusan.forEach(j => {
+                    for(let i = 1; i <= 4; i++) {
+                        let opt = document.createElement('option');
+                        opt.value = `${t}-${j}${i}`;
+                        opt.textContent = `${t} ${j} ${i}`;
+                        kelasSelect.appendChild(opt);
+                    }
+                });
+            });
+        });
+
+        // 2. Loading Screen Animation
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loading-screen');
+            setTimeout(() => {
+                loader.classList.add('opacity-0');
+                setTimeout(() => loader.remove(), 500);
+            }, 1000);
+        });
+
+        // 3. Dark Mode & Theme Toggle
+        const html = document.documentElement;
+        function toggleTheme() {
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+        }
+        document.getElementById('dark-toggle-desktop').addEventListener('click', toggleTheme);
+        document.getElementById('dark-toggle-mobile').addEventListener('click', toggleTheme);
+        if (localStorage.getItem('theme') === 'dark') html.classList.add('dark');
+
+        // 4. Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+        // 5. Scroll Progress & Back To Top
+        const progressBar = document.getElementById('progress-bar');
+        const backToTop = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            progressBar.style.width = scrolled + "%";
+
+            if (winScroll > 400) {
+                backToTop.classList.remove('opacity-0', 'translate-y-10');
+            } else {
+                backToTop.classList.add('opacity-0', 'translate-y-10');
+            }
+
+            // Trigger Scroll Reveal Animation
+            document.querySelectorAll('.reveal').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 50) el.classList.add('active');
+            });
+        });
+
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // 6. Navigation Link Function
+        function scrollToForm() {
+            document.getElementById('konsultasi').scrollIntoView({ behavior: 'smooth' });
+            mobileMenu.classList.add('hidden');
+        }
+
+        // 7. Accordion FAQ Toggle
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // 8. Form Submit Simulation
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const txt = document.getElementById('btnText');
+            const loader = document.getElementById('btnLoader');
+            const toast = document.getElementById('toast');
+
+            btn.disabled = true;
+            txt.textContent = "Mengirim...";
+            loader.classList.remove('hidden');
+
+            setTimeout(() => {
+                btn.disabled = false;
+                txt.textContent = "Kirim Formulir Sekarang";
+                loader.classList.add('hidden');
+                
+                // Show Success Toast
+                toast.classList.remove('opacity-0', 'translate-x-80');
+                document.getElementById('consultationForm').reset();
+                
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', 'translate-x-80');
+                }, 4000);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
